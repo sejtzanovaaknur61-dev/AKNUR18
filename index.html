@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add word</title>
+  <style>
+    body{
+      background:#ffc0cb;
+      font-family: Arial;
+      padding:40px;
+    }
+
+    .box{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+  margin-bottom:20px;
+  width:700px;
+  margin-left:380px;
+  background: rgba(255, 255, 255, 0.5);
+  padding:20px;
+  border-radius:25px;
+
+}
+
+    input{
+      flex:1;
+      padding:15px;
+      border-radius:20px;
+      border:2px solid #333;
+      font-size:18px;
+    }
+
+    button{
+      padding:15px 25px;
+      border-radius:20px;
+      border:2px solid #333;
+      cursor:pointer;
+      font-size:18px;
+    }
+
+    .list p{
+      background:rgb(255, 216, 249);
+      padding:10px 15px;
+      border-radius:10px;
+      margin:5px 0;
+      margin-left: 380px;
+       width: 710px;
+    }
+    .todo {
+  display: flex;
+  align-items: center;
+  flex-direction: row-reverse;
+  gap: 10px;
+  background: rgb(255, 216, 249);
+  padding: 10px 15px;
+  border-radius: 10px;
+  margin: 5px 0;
+  margin-left: 380px;
+  width: 710px;
+}
+
+.todo.completed span {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+  </style>
+</head>
+<body>
+     <h1 style="display: flex; justify-content: center; font-family: Georgia, 'Times New Roman', Times, serif; color: azure;">List for you </h1>
+   
+        <div class="box">
+           
+    <input id="wordInput" type="text" placeholder="write word">
+    <button id="addBtn">add</button>
+  </div>
+     <div class="list" id="list"></div>
+<script>
+  const input = document.getElementById("wordInput");
+  const btn = document.getElementById("addBtn");
+  const list = document.getElementById("list");
+
+  btn.addEventListener("click", function () {
+    if (input.value.trim() === "") return;
+
+    const div = document.createElement("div");
+    div.className = "todo";
+
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+
+    const span = document.createElement("span");
+    span.textContent = input.value;
+
+    checkbox.addEventListener("change", function () {
+      div.classList.toggle("completed");
+    });
+
+    div.appendChild(checkbox);
+    div.appendChild(span);
+    list.appendChild(div);
+
+    input.value = "";
+  });
+</script>
+
+
+</body>
+</html>
